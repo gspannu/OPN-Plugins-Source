@@ -1,5 +1,0 @@
-{% if helpers.exists('OPNsense.blockyui.general.enabled') and OPNsense.blockyui.general.enabled == '1' %}
-blockyui_enable="YES"
-{% else %}
-blockyui_enable="NO"
-{% endif %}

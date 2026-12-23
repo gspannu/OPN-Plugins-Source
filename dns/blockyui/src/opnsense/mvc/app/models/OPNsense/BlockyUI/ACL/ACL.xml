@@ -1,9 +1,0 @@
-<acl>
-   <page-services-blockyui>
-      <name>Services: BlockyUI</name>
-      <patterns>
-         <pattern>ui/blockyui/*</pattern>
-         <pattern>api/blockyui/*</pattern>
-      </patterns>
-   </page-services-blockyui>
-</acl>

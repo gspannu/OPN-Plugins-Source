@@ -1,0 +1,13 @@
+# Initialize after the native model, configd and template hooks.
+if [ -f /usr/local/bin/blocky-ui.yml ]; then
+    chmod 0600 /usr/local/bin/blocky-ui.yml
+fi
+# No network check or automatic upgrade when a binary already exists.
+# Failure must not leave the GUI unavailable; retry using its update button.
+if [ ! -e /usr/local/bin/blocky-ui-freebsd-x64 ]; then
+    if ! /usr/local/bin/python3 /usr/local/opnsense/scripts/OPNsense/Blockyui/update.py bootstrap; then
+        logger -t blocky-ui 'Initial download failed; use Check Blocky-UI update in the GUI'
+    fi
+fi
+/usr/local/etc/rc.syshook.d/start/50-blocky-ui.start || logger -t blocky-ui 'Service failed to start after installation'
+rm -f /tmp/opnsense_menu_cache.xml /tmp/opnsense_acl_cache.json

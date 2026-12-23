@@ -1,0 +1,8 @@
+<form>
+    <field>
+        <id>blockyui.general.enabled</id>
+        <label>Enable Blocky UI</label>
+        <type>checkbox</type>
+        <help>Start Blocky UI now and at boot when enabled. This does not control the Blocky DNS resolver.</help>
+    </field>
+</form>

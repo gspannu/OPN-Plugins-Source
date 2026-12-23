@@ -1,0 +1,5 @@
+<menu>
+    <Services>
+        <Blocky-UI VisibleName="Blocky UI" cssClass="fa fa-globe fa-fw" url="/ui/blockyui/"/>
+    </Services>
+</menu>

@@ -1,0 +1,33 @@
+#!/bin/sh
+# PROVIDE: blocky_ui
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="blocky_ui"
+rcvar="blocky_ui_enable"
+pidfile="/var/run/blocky_ui.pid"
+procname="/usr/local/bin/blocky-ui-freebsd-x64"
+command="/usr/sbin/daemon"
+# Detach inherited output descriptors; retain the application log.
+command_args="-f -p ${pidfile} -o /var/log/blocky-ui.log /usr/local/opnsense/scripts/OPNsense/Blockyui/launch.sh"
+start_precmd="blocky_ui_prestart"
+
+blocky_ui_prestart()
+{
+    if [ ! -x "${procname}" ] || [ ! -s /usr/local/bin/blocky-ui.yml ]; then
+        echo "Blocky-UI executable or YAML configuration is missing." >&2
+        return 1
+    fi
+    umask 077
+    touch /var/log/blocky-ui.log && chmod 0600 /var/log/blocky-ui.log
+}
+
+load_rc_config "${name}"
+# The MVC-generated setting, not rc.conf, is authoritative. Fail closed.
+blocky_ui_enable="NO"
+if [ -r /usr/local/etc/blocky-ui.rc.conf ]; then
+    . /usr/local/etc/blocky-ui.rc.conf
+fi
+run_rc_command "$1"

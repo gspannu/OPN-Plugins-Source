@@ -1,0 +1,14 @@
+#!/bin/sh
+# Also called during pkg installation, before generated post-install hooks.
+# The post-install script below retries after the framework initializes them.
+ctl=/usr/local/sbin/configctl
+svc=/usr/local/opnsense/scripts/OPNsense/Blockyui/service.sh
+if [ "$("$ctl" template reload OPNsense/Blockyui 2>/dev/null)" != 'OK' ]; then
+    logger -t blocky-ui 'Unable to regenerate service configuration; not starting'
+    exit 0
+fi
+if grep -qx 'blocky_ui_enable="YES"' /usr/local/etc/blocky-ui.rc.conf; then
+    "$svc" start
+else
+    "$svc" stop
+fi

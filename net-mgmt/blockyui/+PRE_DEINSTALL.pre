@@ -1,0 +1,4 @@
+# Stop before removing service scripts. Do not remove runtime binary here.
+if [ -x /usr/local/opnsense/scripts/OPNsense/Blockyui/service.sh ]; then
+    /usr/local/opnsense/scripts/OPNsense/Blockyui/service.sh stop || exit 1
+fi

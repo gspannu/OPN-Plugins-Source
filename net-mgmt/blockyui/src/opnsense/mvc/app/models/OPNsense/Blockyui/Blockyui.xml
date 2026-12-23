@@ -1,0 +1,13 @@
+<model>
+    <mount>//OPNsense/blockyui</mount>
+    <description>Blocky UI service settings</description>
+    <version>1.0.0</version>
+    <items>
+        <general>
+            <enabled type="BooleanField">
+                <Default>0</Default>
+                <Required>Y</Required>
+            </enabled>
+        </general>
+    </items>
+</model>

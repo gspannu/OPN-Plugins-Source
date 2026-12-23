@@ -1,0 +1,5 @@
+rm -f /usr/local/etc/blocky-ui.rc.conf
+rm -f /tmp/opnsense_menu_cache.xml /tmp/opnsense_acl_cache.json
+if [ -x /usr/sbin/service ]; then
+    /usr/sbin/service configd restart || true
+fi

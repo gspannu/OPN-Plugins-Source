@@ -1,0 +1,42 @@
+BlockyUI plugin for OPNsense
+Github: https://github.com/gspannu/OPN-Plugins
+
+Read more about blockyui here: https://github.com/GabeDuarteM/blocky-ui
+Compiled by Guru Pannu, Copyright (c) 2026
+
+**********************************************
+Version 26.7, Revision 0.7
+* Expand General form help text to the remaining page width
+* Detach daemon standard descriptors to fix updater startup timeouts
+* Use stored release metadata without rehashing the installed executable
+* Retain SHA-256 verification of newly downloaded executables
+
+Version 26.7, Revision 0.6
+* Move GUI back to Services and retain Blocky UI display name
+* Expand the read-only configuration viewer to page width
+* Remove Launch Portal and unused URL lookup backend
+* Simplify General tab and display service status in sentence case
+* Move activity messages below each tab content area
+
+Version 26.7, Revision 0.5
+* Make configuration viewer read-only and remove PyYAML dependency
+* Add Launch Portal button for the configured server URL
+
+Version 26.7, Revision 0.4
+* Add General, Configuration and Logs tabs
+* Edit YAML with syntax validation, backup and conditional restart
+* View, refresh and clear the service log
+
+Version 26.7, Revision 0.2
+* Move GUI to Reporting and rename visual labels to Blocky UI
+* Bundle upstream sample YAML and disable explicit config environment variable
+
+Version 26.7, Revision 0.1
+* Initial release
+
+
+**********************************************
+Blocky-UI is a companion web interface for a separately configured Blocky DNS server.
+This local OPNsense plugin downloads the upstream FreeBSD x64 executable and manages
+its service lifecycle, installed release version and confirmed GitHub updates.
+The application configuration is maintained separately in /usr/local/bin/blocky-ui.yml.

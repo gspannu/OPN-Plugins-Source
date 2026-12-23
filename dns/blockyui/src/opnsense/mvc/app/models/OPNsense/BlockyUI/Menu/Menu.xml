@@ -1,0 +1,7 @@
+<menu>
+  <Services>
+    <BlockyUI VisibleName="Blocky UI" cssClass="fa fa-low-vision">
+      <General url="/ui/blockyui/general/index" order="10"/>
+    </BlockyUI>
+  </Services>
+</menu>
